@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flowers</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  
+  <!-- Your existing CSS (keep hosted or download locally) -->
+  <link rel="stylesheet" href="https://pinakkk.github.io/flowers/style.css">
+</head>
+<body>
+
+    <div class="sun"></div>
+    <div class="night"></div>
+    
+    <div class="headline">
+      <h1>So many flowers but my favourtite one is you hehe🤭</h1>
+      <button class="letter-btn" id="letterBtn">Open Special Letter 💌</button>
+    </div>
+    
+    <div class="letter-modal" id="letterModal">
+      <div class="letter-overlay"></div>
+      <div class="letter-container">
+        <div class="letter">
+          <div class="letter-header">
+            <h2>A Special Letter For You</h2>
+            <button class="close-btn" id="closeBtn">×</button>
+          </div>
+          <div class="letter-content">
+            <div class="photo-container">
+              <div class="photo-frame">
+                <img src="https://pinakkk.github.io/flowers/image.jpg" alt="Special Memory" class="letter-photo">
+              </div>
+            </div>
+            <div class="letter-text">
+              <p>My Dearest,</p>
+              <p>Like these beautiful flowers that bloom with time and care, our connection grows more beautiful each day. You bring color to my world just like these vibrant petals bring life to the garden.</p>
+              <p>Every moment with you is like watching a flower bloom - magical, precious, and filled with wonder. Thank you for being the sunshine in my life.</p>
+              <p class="signature">With all my love,<br>Your Secret Admirer 💕</p>
+              <p class="signature">Made by Your rohu ( insta @realrohan.io)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="watermark">
+      <p>Made by Your rohu ( insta @realrohan.io)</p>
+    </div>
+    
+    <!-- All your existing flower and grass HTML stays exactly the same -->
+    <div class="flowers">
+      <!-- your full flowers and grass markup here -->
+    </div>
+
+    <!-- Fixed JS for modal -->
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const openBtn = document.getElementById('letterBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const modal = document.getElementById('letterModal');
+
+        // Open modal
+        openBtn.addEventListener('click', () => {
+            modal.style.setProperty('display', 'flex', 'important');
+        });
+
+        // Close modal
+        closeBtn.addEventListener('click', () => {
+            modal.style.setProperty('display', 'none', 'important');
+        });
+
+        // Close modal when clicking on overlay
+        modal.addEventListener('click', (e) => {
+            if (e.target.classList.contains('letter-overlay')) {
+                modal.style.setProperty('display', 'none', 'important');
+            }
+        });
+    });
+    </script>
+</body>
+</html>
